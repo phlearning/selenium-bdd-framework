@@ -45,7 +45,7 @@ services:
       retries: 10
 
   selenium-hub:
-    image: selenium/hub:4.51.0-20261010
+    image: selenium/hub:4.54.0-20261124
     ports:
       - "${GRID_PORT:-4444}:4444"
     healthcheck:
@@ -58,12 +58,12 @@ services:
 
   chrome:
     <<: *node
-    image: selenium/node-chrome:155.0.8059.39-20261010
+    image: selenium/node-chrome:158.0.8127.36-20261123
     deploy:
       replicas: ${CHROME_NODES:-4}
 
   firefox:
     <<: *node
-    image: selenium/node-firefox:157.0-20261010
+    image: selenium/node-firefox:160.0-geckodriver-0.37-20261124
     deploy:
       replicas: ${FIREFOX_NODES:-4}
